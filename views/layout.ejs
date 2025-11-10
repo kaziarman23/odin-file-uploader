@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>File App</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <h1><a href="/">File App</a></h1>
+  <nav>
+    <% if (!currentUser) { %>
+      <a href="/auth/login">Login</a> |
+      <a href="/auth/signup">Sign Up</a>
+    <% } else { %>
+      Hello <%= currentUser.email %> |
+      <a href="/auth/logout">Logout</a>
+    <% } %>
+  </nav>
+</header>
+
+<main>
+  <% if(messages.error) { %>
+    <ul>
+      <% messages.error.forEach(m => { %>
+        <li style="color:red;"><%= m %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+  <% if(messages.success) { %>
+    <ul>
+      <% messages.success.forEach(m => { %>
+        <li style="color:green;"><%= m %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <%- body %>
+</main>
+</body>
+</html>

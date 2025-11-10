@@ -1,0 +1,13 @@
+<% layout('layout') -%>
+<h2>Your Folders</h2>
+
+<form action="/folders/create" method="post">
+  <input type="text" name="name" placeholder="New folder name" required />
+  <button type="submit">Create Folder</button>
+</form>
+
+<ul>
+  <% folders.forEach(folder => { %>
+  <li><a href="/folders/<%= folder.id %>"><%= folder.name %></a></li>
+  <% }) %>
+</ul>

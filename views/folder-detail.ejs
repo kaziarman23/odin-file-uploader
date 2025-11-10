@@ -1,0 +1,21 @@
+<% layout('layout') -%>
+<h2><%= folder.name %></h2>
+
+<h3>Files</h3>
+<ul>
+  <% folder.files.forEach(file => { %>
+  <li>
+    <%= file.name %> (<%= file.size %> bytes)
+    <a href="/folders/file/<%= file.id %>/download">Download</a>
+  </li>
+  <% }) %>
+</ul>
+
+<form
+  action="/folders/<%= folder.id %>/upload"
+  method="post"
+  enctype="multipart/form-data"
+>
+  <input type="file" name="file" required />
+  <button type="submit">Upload File</button>
+</form>
